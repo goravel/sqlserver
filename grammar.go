@@ -13,7 +13,6 @@ import (
 	databasedb "github.com/goravel/framework/database/db"
 	"github.com/goravel/framework/database/schema"
 	"github.com/goravel/framework/errors"
-	"github.com/goravel/framework/support/convert"
 	"github.com/spf13/cast"
 	"gorm.io/gorm/clause"
 )
@@ -403,7 +402,7 @@ func (r *Grammar) CompileLockForUpdateForGorm() clause.Expression {
 
 func (r *Grammar) CompileOffset(builder sq.SelectBuilder, conditions *driver.Conditions) sq.SelectBuilder {
 	if conditions.Offset == nil && conditions.Limit != nil {
-		conditions.Offset = convert.Pointer[uint64](0)
+		conditions.Offset = new(uint64)
 	}
 	if conditions.Offset != nil && conditions.Limit != nil {
 		builder = builder.Suffix("OFFSET ? ROWS", *conditions.Offset)
